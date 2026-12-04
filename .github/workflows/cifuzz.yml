@@ -21,10 +21,12 @@ jobs:
         with:
           language: javascript
           mode: code-change
+          sanitizer: none
       - uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
         with:
           fuzz-seconds: 300
           mode: code-change
+          sanitizer: none
           output-sarif: true
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always()
