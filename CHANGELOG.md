@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.0.25] - Unreleased
+## [0.0.25] - 2026-12-12
 
 This release is an experimental preview. It is not published to npm.
 
