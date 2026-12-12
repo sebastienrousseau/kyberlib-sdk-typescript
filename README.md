@@ -7,21 +7,24 @@
 <h1 align="center">kyberlib-sdk-typescript</h1>
 
 <p align="center">
-  TypeScript and Node.js/Browser SDK for FIPS 203 ML-KEM backed by kyberlib-wasm.
+  Experimental preview: checks the length of an ML-KEM-768 encapsulation key in TypeScript. It does not call kyberlib-wasm yet and is not published to npm.
 </p>
 
 <p align="center">
   <a href="https://github.com/sebastienrousseau/kyberlib-sdk-typescript/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/kyberlib-sdk-typescript/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
-  <a href="https://www.npmjs.com/package/@kyberlib/sdk"><img src="https://img.shields.io/npm/v/@kyberlib/sdk.svg?style=for-the-badge&color=fc8d62&logo=typescript" alt="Registry" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/kyberlib-sdk-typescript#documentation"><img src="https://img.shields.io/badge/docs-reference-66c2a5?style=for-the-badge&labelColor=555555" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/kyberlib-sdk-typescript"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/kyberlib-sdk-typescript?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/Node-20%2B-93450a.svg?style=for-the-badge&logo=typescript" alt="Minimum Node.js version: 20" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Node-22.18%2B-93450a.svg?style=for-the-badge&logo=nodedotjs" alt="Minimum Node.js version: 22.18" height="28" /></a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/kyberlib-sdk-typescript/main/.github/demo.gif" alt="kyberlib-sdk-typescript terminal demo" width="100%" />
-</p>
+---
+
+`kyberlib-sdk-typescript` is an experimental preview of a TypeScript API
+for the [kyberlib](https://github.com/sebastienrousseau/kyberlib) FIPS 203
+ML-KEM family. Today its code exports one constant and one function: it
+checks whether a byte array has the length of an ML-KEM-768 encapsulation
+key (1,184 bytes). It performs no key generation, encapsulation or
+decapsulation, has no dependencies, and is not published to npm.
 
 ---
 
@@ -29,21 +32,21 @@
 
 **Getting started**
 
-- [Install](#install): package installation
+- [Install](#install): build from source
 - [Requirements](#requirements): toolchain floor, platforms
-- [Quick Start](#quick-start): minimal runnable example
+- [Quick Start](#quick-start): check a key length
 
-**The kyberlib-sdk-typescript ecosystem**
+**The kyberlib ecosystem**
 
-- [The kyberlib-sdk-typescript ecosystem](#the-kyberlib-sdk-typescript-ecosystem): sibling crates and SDKs
+- [The kyberlib ecosystem](#the-kyberlib-ecosystem): the library, its bindings and the previews
 
 **Library reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance): supported operations
-- [Ecosystem comparison](#ecosystem-comparison): comparison matrix
-- [Benchmarks](#benchmarks): reference performance
-- [Features](#features): capability list
-- [Configuration](#configuration): toolchain and build options
+- [Capabilities at a glance](#capabilities-at-a-glance): what exists and what is planned
+- [Ecosystem comparison](#ecosystem-comparison): none for this preview
+- [Benchmarks](#benchmarks): none for this preview
+- [Features](#features): the exported API
+- [Configuration](#configuration): none
 - [Examples](#examples): runnable examples
 
 **Operational**
@@ -59,40 +62,70 @@
 
 ## Install
 
-### As a library
+### From source
+
+The package is not on npm. Clone the repository and run its tests:
 
 ```sh
-npm install @kyberlib/sdk
+git clone https://github.com/sebastienrousseau/kyberlib-sdk-typescript.git
+cd kyberlib-sdk-typescript
+npm test
 ```
+
+There is no build step and nothing to install: Node.js runs
+`src/index.ts` directly.
 
 ---
 
 ## Requirements
 
-Minimum Node.js version: 20 on Linux, macOS, and Windows.
+Node.js 22.18 or later, the first release that runs TypeScript source
+without a flag. Node.js 20.20.2 and 22.17.1 reject `src/index.ts` with
+`ERR_UNKNOWN_FILE_EXTENSION`. The
+tests pass on Node.js 22.18.0, 22.23.4, 24.23.0 and 26.13.1 on Linux;
+CI runs them on Node.js 22.18.0, 22 and 24 on Ubuntu. Browsers and other
+platforms are untested.
 
 ---
 
 ## Quick Start
 
+From the repository root, save this as `quickstart.ts`:
+
 ```ts
-import { validateEkLength } from "@kyberlib/sdk";
-validateEkLength(new Uint8Array(1184));
+import { MLKEM768_EK_LEN, validateEkLength } from "./src/index.ts";
+
+console.log(MLKEM768_EK_LEN); // 1184
+console.log(validateEkLength(new Uint8Array(1184))); // true
+console.log(validateEkLength(new Uint8Array(1183))); // false
 ```
+
+Run it with `node quickstart.ts`. The import uses the file path because
+the package is not published and `package.json` declares no entry point.
 
 ---
 
-## The kyberlib-sdk-typescript ecosystem
+## The kyberlib ecosystem
 
-Part of the [kyberlib](https://github.com/sebastienrousseau/kyberlib) FIPS 203 ML-KEM family.
+kyberlib is one library and the tools built around it, all at version
+0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+`kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
+unpublished until the third-party audit. The CLI, the C library and the
+two SDKs are experimental previews: built from source, not published,
+and smaller than the library, as each row says.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [kyberlib](https://github.com/sebastienrousseau/kyberlib) | Pure-Rust FIPS 203 ML-KEM core | Rust applications and libraries |
-| [kyberlib-cli](https://github.com/sebastienrousseau/kyberlib-cli) | FIPS 203 ML-KEM CLI | Terminal and CI workflows |
-| [kyberlib-c](https://github.com/sebastienrousseau/kyberlib-c) | C-FFI `cdylib` and headers | C/C++ and system libraries |
-| [kyberlib-sdk-python](https://github.com/sebastienrousseau/kyberlib-sdk-python) | Python SDK | Python services |
-| [kyberlib-sdk-typescript](https://github.com/sebastienrousseau/kyberlib-sdk-typescript) | TypeScript SDK | Node.js and browser apps |
+| [`kyberlib`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib) | FIPS 203 ML-KEM-512, -768 and -1024; typed `KemCore` API; optional `fips` backend. On crates.io | Any Rust program that needs post-quantum key exchange |
+| [`kyberlib-wasm`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-wasm) | `wasm-bindgen` bindings for ML-KEM-768. On crates.io; no npm package | Browsers, Node.js, Deno, Cloudflare Workers |
+| [`kyberlib-hybrid`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-hybrid) | RFC 10024 TLS hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM. Unpublished until the audit | TLS stacks; HPKE-style protocols that need one hybrid secret |
+| [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8) | RFC 9935 PKCS#8, SubjectPublicKeyInfo and PEM, including encrypted PKCS#8. Unpublished until the audit | Key files that OpenSSL 3.5 reads and writes |
+| [`kyberlib-cli`](https://github.com/sebastienrousseau/kyberlib-cli) | Experimental preview: runs an ML-KEM-768 round trip, and all three parameter sets in an interactive terminal UI. Build from source | Trying kyberlib from a terminal |
+| [`kyberlib-c`](https://github.com/sebastienrousseau/kyberlib-c) | Experimental preview: a C ABI with one function, which validates an ML-KEM-768 encapsulation key. Build from source | Early C integration testing |
+| [`kyberlib-sdk-python`](https://github.com/sebastienrousseau/kyberlib-sdk-python) | Experimental preview: checks ML-KEM-768 key lengths in pure Python; it does not call kyberlib yet. Build from source | Following the Python API as it takes shape |
+| [`kyberlib-sdk-typescript`](https://github.com/sebastienrousseau/kyberlib-sdk-typescript) | Experimental preview: checks ML-KEM-768 key lengths in TypeScript; it does not call `kyberlib-wasm` yet. Build from source | Following the TypeScript API as it takes shape |
+| [kyberlib.com](https://kyberlib.com/) | Project website ([source](https://github.com/sebastienrousseau/kyberlib.github.io)) | Guides, security notes and the changelog |
+| [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html) | API reference for every crate in the workspace | Looking up types and functions |
 
 ---
 
@@ -100,53 +133,80 @@ Part of the [kyberlib](https://github.com/sebastienrousseau/kyberlib) FIPS 203 M
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| FIPS 203 ML-KEM | ML-KEM-512, -768, -1024 | Supported |
-| Fuzzing | ClusterFuzzLite PR gate | Active |
+| ML-KEM-768 key length | `validateEkLength(ek)` returns `true` when `ek` is 1,184 bytes | Available |
+| ML-KEM operations | Key generation, encapsulation and decapsulation through `kyberlib-wasm` | Planned |
+| ML-KEM-512 and ML-KEM-1024 | Any support | Planned |
+| Tests | `node:test` cases for `validateEkLength`, run by `npm test` and CI | Active |
+| Fuzzing | The Fuzz workflow runs `fuzz/fuzz_target.js`, a copy of the length check, on 10,000 random inputs per pull request; it does not import `src/index.ts` | Active |
 
 ---
 
 ## Ecosystem comparison
 
-See [kyberlib docs/COMPARISON.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md).
+None. A key-length check has nothing to compare with other ML-KEM
+libraries. For the library itself, see
+[kyberlib docs/COMPARISON.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md).
 
 ---
 
 ## Benchmarks
 
-See [kyberlib docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md).
+None were run for this preview. For the library itself, see
+[kyberlib docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md).
 
 ---
 
 ## Features
 
-Pure-Rust FIPS 203 ML-KEM interoperability across targets.
+`src/index.ts` exports:
+
+- `MLKEM768_EK_LEN`: the number `1184`, the byte length of an ML-KEM-768
+  encapsulation key.
+- `validateEkLength(ek: Uint8Array): boolean`: `true` when
+  `ek.byteLength` is 1,184, otherwise `false`.
+
+The package has no runtime or development dependencies.
 
 ---
 
 ## Configuration
 
-Standard toolchain configuration via manifest and `Makefile`.
+None. There are no options and no build step.
 
 ---
 
 ## Examples
 
-See tests and `fuzz/` targets in this repository.
+- [Quick Start](#quick-start) above.
+- [`src/index.test.ts`](src/index.test.ts): the tests, run with `npm test`.
 
 ---
 
 ## When not to use kyberlib-sdk-typescript
 
-Pre-1.0 (`0.0.18`); not yet independently audited.
+- For any cryptographic operation. This preview performs none; use
+  [kyberlib](https://github.com/sebastienrousseau/kyberlib) from Rust or
+  [kyberlib-wasm](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-wasm)
+  from JavaScript.
+- To validate an encapsulation key. `validateEkLength` checks the length
+  only, not the FIPS 203 modulus check on the key's coefficients.
+- From npm or a bundler. The package is not published and declares no
+  entry point.
+- In production. It is `0.0.25`, pre-1.0, experimental and not
+  independently audited.
 
 ---
 
 ## Development
 
 ```bash
-make ci
-make check-docs
+make ci          # make test, then make check-docs
+make test        # print the Node.js version, then npm test
+make check-docs  # README headings, PR template sync, version carriers
 ```
+
+CI also runs markdownlint, REUSE lint, CodeQL and, on pull requests,
+dependency review and the fuzz workflow.
 
 ---
 
