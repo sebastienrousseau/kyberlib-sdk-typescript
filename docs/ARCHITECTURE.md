@@ -10,6 +10,7 @@
   `validateEkLength(ek: Uint8Array): boolean`, which compares
   `ek.byteLength` with that constant.
 - `src/index.test.ts` holds the `node:test` cases that `npm test` runs.
+- `scripts/lint.mjs` is the dependency-free lint behind `make lint`.
 - `fuzz/fuzz_target.js` is a standalone copy of the length check that
   the Fuzz workflow runs on random inputs; it does not import
   `src/index.ts`.

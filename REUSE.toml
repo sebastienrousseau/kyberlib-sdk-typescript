@@ -4,3 +4,11 @@ version = 1
 path = ["**"]
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
+# The Developer Certificate of Origin is the Linux Foundation's text,
+# distributed verbatim under its own terms. A later matching annotation
+# wins, so this one overrides the blanket entry above for DCO.
+[[annotations]]
+path = "DCO"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors"
+SPDX-License-Identifier = "LicenseRef-DCO"
