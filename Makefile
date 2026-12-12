@@ -1,4 +1,10 @@
-ci: test check-docs
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+ci: lint test check-docs
+
+lint:
+	node scripts/lint.mjs
 
 test:
 	node --version
@@ -10,4 +16,4 @@ check-docs:
 demo:
 	vhs .github/demo.tape
 
-.PHONY: ci test check-docs demo
+.PHONY: ci lint test check-docs demo
