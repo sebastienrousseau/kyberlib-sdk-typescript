@@ -3,5 +3,5 @@
   "version": "0.0.18",
   "license": "Apache-2.0 OR MIT",
   "type": "module",
-  "scripts": { "test": "node --test" }
+  "scripts": { "test": "node --test src/index.test.ts" }
 }
