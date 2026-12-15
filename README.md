@@ -136,7 +136,7 @@ and smaller than the library, as each row says.
 | ML-KEM-768 key length | `validateEkLength(ek)` returns `true` when `ek` is 1,184 bytes | Available |
 | ML-KEM operations | Key generation, encapsulation and decapsulation through `kyberlib-wasm` | Planned |
 | ML-KEM-512 and ML-KEM-1024 | Any support | Planned |
-| Tests | `node:test` cases for `validateEkLength`, run by `npm test` and CI | Active |
+| Tests | `node:test` cases for `validateEkLength`, run by `npm test` and CI with a coverage floor (95% lines, 90% branches) | Active |
 | Fuzzing | The Fuzz workflow runs `fuzz/fuzz_target.js`, a copy of the length check, on 10,000 random inputs per pull request; it does not import `src/index.ts` | Active |
 
 ---
@@ -200,13 +200,17 @@ None. There are no options and no build step.
 ## Development
 
 ```bash
-make ci          # make test, then make check-docs
-make test        # print the Node.js version, then npm test
+make ci          # make lint, make test, then make check-docs
+make lint        # SPDX headers and syntax of every source file
+make test        # print the Node.js version, then npm test with coverage
 make check-docs  # README headings, PR template sync, version carriers
 ```
 
-CI also runs markdownlint, REUSE lint, CodeQL and, on pull requests,
-dependency review and the fuzz workflow.
+`npm test` fails if coverage of `src/` drops below 95% of lines, 90%
+of branches or 95% of functions. CI also runs markdownlint, REUSE lint,
+CodeQL and, on pull requests, dependency review, the DCO sign-off check
+and the fuzz workflow. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+test policy and review standards.
 
 ---
 
@@ -220,6 +224,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 - [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md)
+- [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
 

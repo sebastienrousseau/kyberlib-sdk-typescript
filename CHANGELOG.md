@@ -1,5 +1,26 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Coverage gate**: `npm test` measures coverage with Node's built-in
+  coverage and fails below 95% lines, 90% branches or 95% functions.
+- **Lint**: `make lint` and a CI Lint job check SPDX headers and that
+  every source file parses.
+- **DCO**: the `DCO` file and a CI job that requires `Signed-off-by`
+  on every non-bot commit in a pull request.
+- **Tests**: edge cases for `Buffer` inputs, views into a larger
+  buffer, content-independence and input immutability.
+- **Governance and assurance**: roles, access continuity and bus
+  factor in `GOVERNANCE.md`; test policy, review standards and
+  sign-off in `CONTRIBUTING.md`; `docs/ASSURANCE-CASE.md`;
+  `docs/ROADMAP.md`; reporter credit in `SECURITY.md`.
+
+### Changed
+
+- Source files carry SPDX copyright and licence headers.
+
 ## [0.0.25] - 2026-12-12
 
 This release is an experimental preview. It is not published to npm.

@@ -30,5 +30,17 @@ with a description, the affected version or commit, and a reproducer.
 ## Disclosure
 
 We follow coordinated disclosure: the fix ships first, then a GitHub
-Security Advisory is published, crediting the reporter with their
-permission.
+Security Advisory is published.
+
+## Credit
+
+Reporters are credited by name, or by the handle they choose, in the
+published GitHub Security Advisory (as a credited user) and in the
+`CHANGELOG.md` entry for the fixing release. We ask before crediting
+anyone, and a reporter who prefers to stay anonymous is not named.
+
+## Assurance case
+
+[`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md) states the threat
+model, what the code validates and which common weaknesses it counters,
+and what it does not claim.
