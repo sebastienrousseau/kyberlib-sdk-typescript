@@ -14,4 +14,4 @@ const root = new URL("../", import.meta.url);
 const source = readFileSync(new URL("src/index.ts", root), "utf8");
 mkdirSync(new URL("dist/", root), { recursive: true });
 writeFileSync(new URL("dist/index.js", root), stripTypeScriptTypes(source));
-console.log("build: wrote dist/index.js");
+console.error("build: wrote dist/index.js");
