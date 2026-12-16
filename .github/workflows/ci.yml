@@ -26,6 +26,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: npm run check:package
   lint:
     name: Lint (SPDX headers and syntax)
     runs-on: ubuntu-latest

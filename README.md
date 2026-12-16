@@ -72,8 +72,11 @@ cd kyberlib-sdk-typescript
 npm test
 ```
 
-There is no build step and nothing to install: Node.js runs
-`src/index.ts` directly.
+Node.js runs `src/index.ts` directly, so the tests need no build and
+nothing to install. `npm pack` builds `dist/index.js` (Node's type
+stripping of `src/index.ts`) and packs it with `src/index.ts`, which
+serves as the type declarations. `make check-package` installs that
+tarball in an empty project and imports it by name.
 
 ---
 
@@ -101,7 +104,8 @@ console.log(validateEkLength(new Uint8Array(1183))); // false
 ```
 
 Run it with `node quickstart.ts`. The import uses the file path because
-the package is not published and `package.json` declares no entry point.
+the package is not published to npm. A project that installs a packed
+tarball imports `@kyberlib/sdk` instead, from ESM or CommonJS.
 
 ---
 
@@ -190,8 +194,8 @@ None. There are no options and no build step.
   from JavaScript.
 - To validate an encapsulation key. `validateEkLength` checks the length
   only, not the FIPS 203 modulus check on the key's coefficients.
-- From npm or a bundler. The package is not published and declares no
-  entry point.
+- From npm. The package is not published there; you would have to
+  pack it yourself.
 - In production. It is `0.0.25`, pre-1.0, experimental and not
   independently audited.
 
@@ -203,6 +207,7 @@ None. There are no options and no build step.
 make ci          # make lint, make test, then make check-docs
 make lint        # SPDX headers and syntax of every source file
 make test        # print the Node.js version, then npm test with coverage
+make check-package  # pack, install the tarball, import it by name
 make check-docs  # README headings, PR template sync, version carriers
 ```
 
@@ -226,6 +231,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md)
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`docs/VERIFYING.md`](docs/VERIFYING.md): check a release's checksum, signed tag and archive
 - [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)

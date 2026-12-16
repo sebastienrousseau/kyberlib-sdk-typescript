@@ -3,7 +3,25 @@
   "version": "0.0.25",
   "license": "Apache-2.0 OR MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "src/index.ts",
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "check:package": "node scripts/check_package.mjs",
     "test": "node --test --experimental-test-coverage --test-coverage-exclude='src/**/*.test.ts' --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 src/index.test.ts",
     "lint": "node scripts/lint.mjs"
   }

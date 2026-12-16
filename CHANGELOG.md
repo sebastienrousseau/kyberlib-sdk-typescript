@@ -16,6 +16,16 @@
   factor in `GOVERNANCE.md`; test policy, review standards and
   sign-off in `CONTRIBUTING.md`; `docs/ASSURANCE-CASE.md`;
   `docs/ROADMAP.md`; reporter credit in `SECURITY.md`.
+- **Package entry points**: `package.json` gains an `exports` map (`.`
+  and `./package.json`), `main`, `types` and `files`. `npm pack` builds
+  `dist/index.js` with `scripts/build.mjs`, which strips the types from
+  `src/index.ts` using Node itself, because Node will not run TypeScript
+  from `node_modules`; `src/index.ts` ships as the type declarations.
+  `make check-package` and CI install the packed tarball and import it by
+  name from ESM and CommonJS. No dependency is added.
+- **Release verification**: `docs/VERIFYING.md` shows how to check a
+  release's `SHA256SUMS`, its SSH-signed tag against `KEYS.asc`, and that
+  the source archive is `git archive` of the tagged commit.
 
 ### Changed
 
