@@ -10,7 +10,7 @@ not a promise: there is one maintainer (see
 
 ## Where this is
 
-An experimental preview at `0.0.25`. The code exports
+An experimental preview at `0.0.26`. The code exports
 `MLKEM768_EK_LEN` and `validateEkLength`, which checks that a byte
 array is 1,184 bytes long. It has no dependencies, performs no ML-KEM
 operation and is not published to npm.

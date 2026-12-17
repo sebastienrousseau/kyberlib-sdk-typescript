@@ -30,8 +30,9 @@ make ci
 | :--- | :--- |
 | `make test` (or `npm test`) | Runs the `node:test` suite in `src/index.test.ts` with Node's built-in coverage; fails below 95% line, 90% branch or 95% function coverage of `src/` |
 | `make lint` (or `npm run lint`) | Fails when a tracked file under `src/`, `fuzz/`, `scripts/` or `.clusterfuzzlite/`, or the `Makefile`, lacks its SPDX header or does not parse; TypeScript must use only syntax Node can strip |
+| `make check-package` | Builds `dist/index.js`, packs the package, installs the tarball in an empty project and imports `@kyberlib/sdk` from ESM and CommonJS |
 | `make check-docs` | Checks the README headings, the PR template copy and that the version carriers agree |
-| `make ci` | Runs `make lint`, `make test` and `make check-docs` |
+| `make ci` | Runs `make lint`, `make test`, `make check-package` and `make check-docs` |
 
 CI runs the same commands on every pull request, together with
 markdownlint, REUSE lint, CodeQL, dependency review, the fuzz workflow

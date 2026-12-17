@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Written by `npm run build` (scripts/build.mjs) and shipped only in the
+# packed tarball, never committed.
+dist/
