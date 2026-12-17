@@ -112,7 +112,7 @@ tarball imports `@kyberlib/sdk` instead, from ESM or CommonJS.
 ## The kyberlib ecosystem
 
 kyberlib is one library and the tools built around it, all at version
-0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+0.0.26. `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` are on crates.io.
 `kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
 unpublished until the third-party audit. The CLI, the C library and the
 two SDKs are experimental previews: built from source, not published,
@@ -196,7 +196,7 @@ None. There are no options and no build step.
   only, not the FIPS 203 modulus check on the key's coefficients.
 - From npm. The package is not published there; you would have to
   pack it yourself.
-- In production. It is `0.0.25`, pre-1.0, experimental and not
+- In production. It is `0.0.26`, pre-1.0, experimental and not
   independently audited.
 
 ---

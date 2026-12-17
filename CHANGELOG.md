@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.0.26] - 2026-12-17
 
 ### Added
 
@@ -29,6 +29,9 @@
 
 ### Changed
 
+- **Version 0.0.26**: `package.json`, `CITATION.cff` and the release
+  workflow's dry-run version move from 0.0.25 to 0.0.26, in step with
+  kyberlib 0.0.26.
 - Source files carry SPDX copyright and licence headers.
 
 ## [0.0.25] - 2026-12-12
