@@ -18,6 +18,7 @@ check-package:
 
 check-docs:
 	python3 scripts/check_docs.py
+	python3 scripts/test_release_notes.py
 
 demo:
 	vhs .github/demo.tape
