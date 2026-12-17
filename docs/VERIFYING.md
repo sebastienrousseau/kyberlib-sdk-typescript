@@ -17,13 +17,13 @@ has no npm tarball, SBOM, SLSA provenance or Cosign signature, so there
 are none to verify. `SHA256SUMS` is not signed: the signed tag is the root of
 trust, and step 4 ties the archive to it.
 
-Replace `0.0.26` below with the version you are verifying. `gh release
+Replace `0.0.27` below with the version you are verifying. `gh release
 list -R sebastienrousseau/kyberlib-sdk-typescript` lists the releases.
 
 ## 1. Download the release assets
 
 ```bash
-gh release download v0.0.26 -R sebastienrousseau/kyberlib-sdk-typescript
+gh release download v0.0.27 -R sebastienrousseau/kyberlib-sdk-typescript
 ```
 
 ## 2. Verify the SHA-256 checksum
@@ -39,11 +39,11 @@ From a clone of the repository:
 ```bash
 git clone https://github.com/sebastienrousseau/kyberlib-sdk-typescript.git
 cd kyberlib-sdk-typescript
-git -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.26
+git -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.27
 ```
 
 Git prints `Good "git" signature` with the key's fingerprint. The tag
-message is `kyberlib-sdk-typescript v0.0.26`.
+message is `kyberlib-sdk-typescript v0.0.27`.
 
 ## 4. Check the archive matches the tagged commit
 
@@ -52,8 +52,8 @@ compare. Compare the uncompressed tar streams, because gzip output can
 differ between Git versions even when the files are identical:
 
 ```bash
-gzip -dc ../kyberlib-sdk-typescript-v0.0.26.tar.gz | shasum -a 256
-git archive --format=tar --prefix=kyberlib-sdk-typescript-v0.0.26/ v0.0.26 | shasum -a 256
+gzip -dc ../kyberlib-sdk-typescript-v0.0.27.tar.gz | shasum -a 256
+git archive --format=tar --prefix=kyberlib-sdk-typescript-v0.0.27/ v0.0.27 | shasum -a 256
 ```
 
 The two hashes must be equal.
