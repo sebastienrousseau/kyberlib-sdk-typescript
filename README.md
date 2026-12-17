@@ -196,7 +196,7 @@ None. There are no options and no build step.
   only, not the FIPS 203 modulus check on the key's coefficients.
 - From npm. The package is not published there; you would have to
   pack it yourself.
-- In production. It is `0.0.26`, pre-1.0, experimental and not
+- In production. It is `0.0.27`, pre-1.0, experimental and not
   independently audited.
 
 ---
